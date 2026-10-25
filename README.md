@@ -39,11 +39,20 @@ You can also invoke it explicitly with `/codex-collab` or by asking Claude to di
 
 ## Install
 
-```bash
-git clone https://github.com/troyan-dy/codex-collab ~/.claude/skills/codex-collab
+In Claude Code:
+
+```
+/plugin install codex-collab --marketplace troyan-dy/codex-collab
 ```
 
-Claude Code picks the skill up automatically. Update with `git -C ~/.claude/skills/codex-collab pull`.
+On older Claude Code versions, add the marketplace first:
+
+```
+/plugin marketplace add troyan-dy/codex-collab
+/plugin install codex-collab@codex-collab
+```
+
+Update with `/plugin marketplace update codex-collab`.
 
 The skill fires on its own when Claude matches the situation to its description. To make it fire more reliably in long sessions, add a line to your `~/.claude/CLAUDE.md`, for example:
 
@@ -53,7 +62,7 @@ Before implementing a plan, choosing between technical approaches, or reporting 
 
 ## How it works
 
-`scripts/codex.sh` is a thin wrapper over the Codex plugin's `codex-companion.mjs` runtime:
+`skills/codex-collab/scripts/codex.sh` is a thin wrapper over the Codex plugin's `codex-companion.mjs` runtime:
 
 | Command | What it does |
 |---|---|

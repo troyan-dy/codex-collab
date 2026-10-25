@@ -1,0 +1,19 @@
+{
+  "name": "codex-collab",
+  "description": "Claude Code plugins for working together with OpenAI Codex.",
+  "owner": {
+    "name": "Dmitriy Troyan",
+    "url": "https://github.com/troyan-dy"
+  },
+  "plugins": [
+    {
+      "name": "codex-collab",
+      "source": "./",
+      "description": "Claude consults OpenAI Codex on plans, technical forks and code review in a visible multi-turn dialogue. Codex stays read-only; Claude writes the code.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Dmitriy Troyan"
+      }
+    }
+  ]
+}

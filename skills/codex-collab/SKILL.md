@@ -22,10 +22,10 @@ The user approving a plan is not a reason to skip the plan check: they approved 
 Write each message to a file in your scratchpad (or a temp dir), then run in the foreground with a 10-minute timeout (`timeout: 600000`):
 
 ```bash
-bash ~/.claude/skills/codex-collab/scripts/codex.sh ask   <msg-file>   # new thread
-bash ~/.claude/skills/codex-collab/scripts/codex.sh reply <msg-file>   # same thread, Codex remembers
-bash ~/.claude/skills/codex-collab/scripts/codex.sh review    [--base <ref>]
-bash ~/.claude/skills/codex-collab/scripts/codex.sh challenge [--base <ref>] [focus text]
+bash "${CLAUDE_SKILL_DIR}/scripts/codex.sh" ask   <msg-file>   # new thread
+bash "${CLAUDE_SKILL_DIR}/scripts/codex.sh" reply <msg-file>   # same thread, Codex remembers
+bash "${CLAUDE_SKILL_DIR}/scripts/codex.sh" review    [--base <ref>]
+bash "${CLAUDE_SKILL_DIR}/scripts/codex.sh" challenge [--base <ref>] [focus text]
 ```
 
 stdout is Codex's answer only. A turn usually takes 10 s – 3 min. Run turns in the foreground so the dialogue appears inline, even if your instructions send long operations to background agents. Only a review of a large diff (expected over 5 min) goes to the background.
