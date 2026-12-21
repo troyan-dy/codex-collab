@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Lint shell scripts
+        run: |
+          shellcheck skills/codex-collab/scripts/codex.sh tests/codex_sh_test.sh
+          bash -n skills/codex-collab/scripts/codex.sh
+          bash -n tests/codex_sh_test.sh
+
+      - name: Validate plugin manifests and skill metadata
+        run: |
+          node -e '
+            const fs = require("fs");
+            const plugin = JSON.parse(fs.readFileSync(".claude-plugin/plugin.json", "utf8"));
+            const market = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8"));
+            if (!plugin.name || !plugin.version) throw new Error("plugin.json missing name or version");
+            const entry = market.plugins.find((p) => p.name === plugin.name);
+            if (!entry) throw new Error("marketplace.json missing plugin entry");
+            if (entry.version !== plugin.version) {
+              throw new Error(`version mismatch: plugin.json=${plugin.version} marketplace.json=${entry.version}`);
+            }
+            const skill = fs.readFileSync("skills/codex-collab/SKILL.md", "utf8");
+            if (!/^---\r?\nname:\s*codex-collab\r?\ndescription:\s*.+\r?\n---/.test(skill)) {
+              throw new Error("SKILL.md missing valid frontmatter");
+            }
+            console.log(`Validated ${plugin.name}@${plugin.version}`);
+          '
+
+      - name: Run wrapper tests
+        run: bash tests/codex_sh_test.sh

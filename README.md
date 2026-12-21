@@ -1,5 +1,7 @@
 # codex-collab
 
+[![CI](https://github.com/troyan-dy/codex-collab/actions/workflows/ci.yml/badge.svg)](https://github.com/troyan-dy/codex-collab/actions/workflows/ci.yml)
+
 A Claude Code skill that makes Claude treat OpenAI Codex as a standing partner. Before Claude acts on a plan, settles a technical choice or calls finished code done, it talks the matter through with Codex in a real multi-turn dialogue, shows you every line of it, and only then acts.
 
 Codex stays read-only the whole time: it reads the repo, argues and reviews. Claude writes all the code.
@@ -71,7 +73,7 @@ Before implementing a plan, choosing between technical approaches, or reporting 
 | `codex.sh review [--base <ref>]` | Codex's built-in review of local changes |
 | `codex.sh challenge [--base <ref>] [focus]` | Adversarial review that questions the approach |
 
-stdout is Codex's answer only. Every exchange is also logged to `~/.claude/codex-collab/logs/<repo>/<date>.md`, which is how you can read the dialogue after unattended runs.
+stdout is Codex's answer only. Every exchange is also logged to `~/.claude/codex-collab/logs/<repo>/<date>.md` (respecting `CLAUDE_CONFIG_DIR` when set), which is how you can read the dialogue after unattended runs. You can also override the detected `codex-companion.mjs` path via `CODEX_COMPANION`.
 
 ## License
 
