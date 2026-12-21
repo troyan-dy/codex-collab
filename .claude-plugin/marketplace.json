@@ -10,7 +10,7 @@
       "name": "codex-collab",
       "source": "./",
       "description": "Claude consults OpenAI Codex on plans, technical forks and code review in a visible multi-turn dialogue. Codex stays read-only; Claude writes the code.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Dmitriy Troyan"
       }
